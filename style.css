@@ -5,20 +5,27 @@
    
 }
 @font-face {
-    font-family: Downtown-Mosiac;
-    src: url(DowntownMosiac-Regular.otf);
-    text-rendering: optimizeLegibility;
+    font-family: Downtown;
+    src: url(DowntownMosiac-Regular.woff2);
+}
+@font-face {
+    font-family: Uptown;
+    src: url(Uptown-Regular.otf);
 }
 body{
     background-image: url(TileBack.webp);
     background-repeat: repeat-x;
     background-size: auto 100vh;
     width: 500vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  overflow: hidden;
 }
 
 .scroll-container{
 height:100vh;
-overflow: hidden;
+overflow-y: hidden;
 }
 
 .scroll-container img{
@@ -29,13 +36,41 @@ position:absolute;
 position:absolute;
 top:33vh;
 left:40vh;
-text-align: center;
+text-align:center;
 width: 100vh;
 line-height: 82%;
 font-size: 11vh;
-color:rgb(247, 244, 244);
+color:#F2EEDE;
 font-family: "Downtown-Mosiac";
- z-index: 1;
+z-index: 1;
+}
+.title{
+position:absolute;
+top:29vh;
+left:212vh;
+text-align:center;
+width: 60vh;
+line-height: 70%;
+font-size: 22vh;
+color:#F2EEDE;
+font-family: "Downtown-Mosiac";
+z-index: 1;
+}
+
+.description{
+    position: absolute;
+    top:20vh;
+    left:373vh;
+    text-align:left;
+    width: 43vh;
+    line-height: 100%;
+    font-size: 4.2vh;
+    color:#ffffff;
+    font-family: "Uptown";
+    text-transform: uppercase;
+    mix-blend-mode: overlay;
+    z-index: 5;
+    text-wrap: pretty;
 }
 
 #person1{
@@ -70,7 +105,7 @@ font-family: "Downtown-Mosiac";
 }
 #column2{
     left:315vh;
-    z-index: 32;
+    z-index: 3;
     height:100vh;
 }
 #stairs{
@@ -92,13 +127,119 @@ font-family: "Downtown-Mosiac";
      z-index: 4;
      filter:brightness(75%);
 }
+
+#subway{
+    position: absolute;
+    top:25vh;
+    left:428vh;
+    border: black ridge 3vh;
+    height: 45vh;
+    z-index:5;
+}
 #person2{
     top:15vh;
     height:70vh;
     left:320vh;
     z-index: 3;
 }
+#frame{
+    top: 22.5vh;
+    left: 521vh;
+    z-index: 0;
+    height: 55vh;
+}
+.grid-container{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: .3vh;
+    position:absolute;
+    top: 25.5vh;
+    left: 523.9vh;
+    z-index:1;
 
+}
+.item{
+width:9.6vh;
+height:9.60vh;
+background-color:#F2EEDE;
+color:#3e573d;
+font-family: "Downtown-Mosiac";
+text-align: center;
+font-size: 8vh;
+line-height:110%;
+transition: background-color 0.4s ease-in-out 0s;
+cursor: pointer;
+}
+.item:hover {
+background-color:#3e573d;
+color:#F2EEDE;
+font-family: "Uptown";
+line-height:100%;
+}
+#try{
+    left:606vh;
+    z-index:3;
+    height: 18vh;
+}
+
+.arrow1{
+    color:#F2EEDE;
+    font-family: "Downtown-Mosiac";
+    line-height:60%;
+    z-index: 1;
+    font-size: 12vh;
+    position: absolute;
+    left:643vh;
+    top: 30vh;
+    width:100vh;
+    pointer-events: none;
+}
+.arrow2{
+    color:#F2EEDE;
+    font-family: "Downtown-Mosiac";
+    line-height:60%;
+    z-index: 1;
+    font-size: 12vh;
+    position: absolute;
+    left:613vh;
+    top: 3.5vh;
+    width:100vh;
+    text-align: right;
+}
+.testing{
+    color:#F2EEDE;
+    font-family: "Downtown-Mosiac";
+    line-height:100%;
+    z-index: 1;
+    font-size: 8vh;
+    text-transform: uppercase;
+    position: absolute;
+    text-align: center;
+    left:655vh;
+    top: 20vh;
+    width:45vh;
+}
+[contenteditable]:focus {
+    outline: none;}
+
+#typetest{
+    left: 634vh;
+    z-index: 0;
+    width:90vh;
+}
+#column3{
+    left:750vh;
+    z-index: 4;
+    height:100vh;
+}
+#person3{
+    left:590vh;
+    z-index:3;
+    height:85vh;
+    transform: scaleX(-1);
+    top: 38vh;
+}
 #shadow{
     width: 100%;
     height:100vh;
@@ -107,8 +248,77 @@ font-family: "Downtown-Mosiac";
     mix-blend-mode: multiply;
     position:fixed;
     z-index:2;
+    pointer-events: none;
+}
+.font{
+    display:flex;
+    position: absolute;
+    top:25vh;
+    left:773.5vh;
+    gap:.25vh;
+    z-index:1;
+    font-family:"uptown";
+    font-size:5vh;
+    align-items: center;
+    text-align:center;
+    line-height: 80%;
+}
+.by{
+    display:flex;
+    position: absolute;
+    top:25vh;
+    left:798.5vh;
+    gap:.25vh;
+    z-index:1;
+}
+.sophia{
+    display:flex;
+    position: absolute;
+    top:35vh;
+    left:788.5vh;
+    gap:.25vh;
+    z-index:1;
+}
+.minogue{
+    display:flex;
+    position: absolute;
+    top:40vh;
+    left:803.5vh;
+    gap:.25vh;
+    z-index:1;
+}
+.download{
+ position: absolute;
+ top:65vh;
+left:793.5vh;
+ height:10vh;
+ background-color:#3e573d;
+ color: #F2EEDE;
+ width:35vh;
+font-family:"Downtown-Mosiac";
+font-size:6vh;
+text-decoration: none;
+text-align:center;
+line-height: 160%;
+border-radius: .25vh;
+z-index:1;
+}
+.download:hover{
+background-color: #769e75;
+}
+.square{
+    width:4.8vh;
+    height:4.8vh;
+    color: #3e573d;
+    background-color: #769e75;
+    border-radius: .25vh;
+    font-family:"Uptown";
+    font-size:5vh;
+    align-items: center;
+    text-align:center;
+    line-height: 80%;
 }
 #end{
-    left:1000vh;
+    left:858.5vh;
      height:100vh;
 }
