@@ -16,7 +16,6 @@ body{
     background-image: url(TileBack.webp);
     background-repeat: repeat-x;
     background-size: auto 100vh;
-    width: 500vw;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   text-rendering: geometricPrecision;
